@@ -1,7 +1,7 @@
 # Problem 4 — AI Voice Agent Safety & Invariant Verification
 
-**Candidate Name:** [Full Name]  
-**Institution & Roll Identifier:** [College Name | Roll Number]  
+**Candidate Name:** Varada Balaji 
+**Institution & Roll Identifier:** Vellore Institute of Technology, vellore - 23BCT0012
 **GitHub Repository Link:** https://github.com/Balaji2429/veritas-yubi-challenge  
 **Target Commit Hash:** 70befe343dd5b0f5a245a9a5e336f49046708772
 ## 1. Problem Definition
