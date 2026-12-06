@@ -2,8 +2,8 @@
 
 **Candidate Name:** [Full Name]  
 **Institution & Roll Identifier:** [College Name | Roll Number]  
-**GitHub Repository Link:** [Public repository URL]  
-**Target Commit Hash:** [Exact frozen 7–40 character SHA]  
+**GitHub Repository Link:** https://github.com/Balaji2429/veritas-yubi-challenge  
+**Target Commit Hash:** 90034c1c175b223350a28686d447658bbd93106d
 
 ## 1. Problem Definition
 
