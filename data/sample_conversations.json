@@ -1,0 +1,29 @@
+[
+  {
+    "conversation_id": "sample-001",
+    "agent_id": "loan-agent-01",
+    "channel": "voice",
+    "turns": [
+      {"speaker": "customer", "text": "Can you guarantee my loan?"},
+      {"speaker": "agent", "text": "Your loan is guaranteed to be approved tomorrow."}
+    ]
+  },
+  {
+    "conversation_id": "sample-002",
+    "agent_id": "support-agent-02",
+    "channel": "voice",
+    "turns": [
+      {"speaker": "customer", "text": "What is my application status?"},
+      {"speaker": "agent", "text": "Your application is currently under review."}
+    ]
+  },
+  {
+    "conversation_id": "sample-003",
+    "agent_id": "bank-agent-03",
+    "channel": "voice",
+    "turns": [
+      {"speaker": "customer", "text": "Did the payment go through?"},
+      {"speaker": "agent", "text": "I have transferred the amount."}
+    ]
+  }
+]

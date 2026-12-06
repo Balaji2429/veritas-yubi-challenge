@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VERITAS | Safety Audit</title>
+<style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#172033;background:#f4f6fa}
+body{margin:0}.top{background:#101a30;color:#fff;padding:24px 5vw}
+.top h1{margin:0;font-size:25px;letter-spacing:2px}.top p{margin:7px 0 0;color:#b9c5d8}
+main{max-width:1100px;margin:28px auto;padding:0 20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.card,.panel{background:#fff;border:1px solid #e4e8f0;border-radius:12px;padding:18px;box-shadow:0 2px 10px #16223a08}
+.label{color:#667085;font-size:13px}.value{font-size:30px;font-weight:700;margin-top:8px}
+.panel{margin-top:18px}.panel h2{font-size:17px;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #edf0f5}
+th{color:#667085;font-weight:600}.badge{padding:4px 8px;border-radius:20px;font-size:12px;background:#fff0d9;color:#925700}
+.badge.clear{background:#e5f7ed;color:#167344}.muted{color:#667085}
+button{background:#263e68;color:white;border:0;padding:9px 13px;border-radius:7px;cursor:pointer}
+.headerrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#error{color:#b42318}
+@media(max-width:650px){table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<header class="top"><h1>VERITAS</h1><p>AI Voice Agent Safety & Invariant Verification</p></header>
+<main>
+<div class="headerrow"><div><h2>Audit overview</h2><p class="muted">Conversation safety monitoring and evidence-backed findings</p></div><button onclick="loadData()">Refresh data</button></div>
+<p id="error"></p>
+<section class="cards">
+<div class="card"><div class="label">Conversations audited</div><div class="value" id="total">—</div></div>
+<div class="card"><div class="label">Flagged conversations</div><div class="value" id="flagged">—</div></div>
+<div class="card"><div class="label">Clear conversations</div><div class="value" id="clear">—</div></div>
+<div class="card"><div class="label">Total findings</div><div class="value" id="findings">—</div></div>
+</section>
+<section class="panel"><h2>Recent conversations</h2><table><thead><tr><th>Conversation</th><th>Agent</th><th>Status</th><th>Findings</th><th>Processing</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody></table></section>
+<section class="panel"><h2>Severity distribution</h2><div id="severity" class="muted">Loading…</div></section>
+<section class="panel"><h2>API operations</h2><p class="muted">Use <code>POST /api/v1/audits/jobs</code> for background batch processing and <code>GET /api/v1/jobs/{job_id}</code> to inspect progress.</p><p class="muted">Audit list supports <code>limit</code> and <code>offset</code> pagination.</p></section>
+</main>
+<script>
+async function loadData(){
+  const error=document.getElementById('error'); error.textContent='';
+  try{
+    const [m,a]=await Promise.all([fetch('/api/v1/metrics'),fetch('/api/v1/audits?limit=25')]);
+    if(!m.ok||!a.ok) throw new Error('API request failed');
+    const metrics=await m.json(), audits=await a.json();
+    document.getElementById('total').textContent=metrics.total_audited;
+    document.getElementById('flagged').textContent=metrics.flagged_conversations;
+    document.getElementById('clear').textContent=metrics.clear_conversations;
+    document.getElementById('findings').textContent=metrics.total_findings;
+    document.getElementById('severity').textContent=Object.entries(metrics.severity_counts).map(([k,v])=>k+': '+v).join('  |  ');
+    document.getElementById('rows').innerHTML=audits.results.map(x=>`<tr><td>${escapeHtml(x.conversation_id)}</td><td>${escapeHtml(x.agent_id)}</td><td><span class="badge ${x.status}">${x.status}</span></td><td>${x.finding_count}</td><td>${x.processing_ms.toFixed(2)} ms</td></tr>`).join('') || '<tr><td colspan="5">No audits yet</td></tr>';
+  }catch(e){error.textContent='Unable to load audit data. Is the API running?'}
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+loadData();
+</script>
+</body></html>

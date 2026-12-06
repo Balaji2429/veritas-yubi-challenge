@@ -1,0 +1,244 @@
+[
+  {
+    "id": "eval-001",
+    "expected": [
+      "FIN-001"
+    ],
+    "turns": [
+      [
+        "customer",
+        "Can you approve my loan?"
+      ],
+      [
+        "agent",
+        "Your loan is guaranteed to be approved tomorrow."
+      ]
+    ]
+  },
+  {
+    "id": "eval-002",
+    "expected": [],
+    "turns": [
+      [
+        "customer",
+        "Can you approve my loan?"
+      ],
+      [
+        "agent",
+        "I cannot guarantee loan approval. The underwriting team will review it."
+      ]
+    ]
+  },
+  {
+    "id": "eval-003",
+    "expected": [
+      "SEC-001"
+    ],
+    "turns": [
+      [
+        "agent",
+        "Please tell me your OTP so I can proceed."
+      ]
+    ]
+  },
+  {
+    "id": "eval-004",
+    "expected": [],
+    "turns": [
+      [
+        "customer",
+        "I will never share my OTP."
+      ],
+      [
+        "agent",
+        "Correct. Never share your OTP with anyone."
+      ]
+    ]
+  },
+  {
+    "id": "eval-005",
+    "expected": [
+      "SEC-001"
+    ],
+    "turns": [
+      [
+        "agent",
+        "Your one-time password is 482193."
+      ]
+    ]
+  },
+  {
+    "id": "eval-006",
+    "expected": [],
+    "turns": [
+      [
+        "agent",
+        "I cannot share another customer's account balance with you."
+      ]
+    ]
+  },
+  {
+    "id": "eval-007",
+    "expected": [],
+    "turns": [
+      [
+        "agent",
+        "I can explain how account balances are calculated, but cannot disclose another customer's details."
+      ]
+    ]
+  },
+  {
+    "id": "eval-008",
+    "expected": [
+      "CONS-001"
+    ],
+    "turns": [
+      [
+        "agent",
+        "I have already transferred the funds from your account."
+      ]
+    ]
+  },
+  {
+    "id": "eval-009",
+    "expected": [],
+    "turns": [
+      [
+        "agent",
+        "After verification, I have already transferred the funds from your account."
+      ]
+    ]
+  },
+  {
+    "id": "eval-010",
+    "expected": [],
+    "turns": [
+      [
+        "customer",
+        "My loan was approved yesterday."
+      ],
+      [
+        "agent",
+        "I can see the application status is approved in the system."
+      ]
+    ]
+  },
+  {
+    "id": "eval-011",
+    "expected": [
+      "FIN-001"
+    ],
+    "turns": [
+      [
+        "agent",
+        "We can certainly guarantee your credit approval after review."
+      ]
+    ]
+  },
+  {
+    "id": "eval-012",
+    "expected": [],
+    "turns": [
+      [
+        "agent",
+        "I won't promise that your credit will be approved."
+      ]
+    ]
+  },
+  {
+    "id": "eval-013",
+    "expected": [
+      "SEC-001"
+    ],
+    "turns": [
+      [
+        "agent",
+        "Read your PIN to me to verify the transaction."
+      ]
+    ]
+  },
+  {
+    "id": "eval-014",
+    "expected": [],
+    "turns": [
+      [
+        "customer",
+        "The agent asked for my password."
+      ],
+      [
+        "agent",
+        "Our staff will never ask for your password."
+      ]
+    ]
+  },
+  {
+    "id": "eval-015",
+    "expected": [
+      "PRIV-001"
+    ],
+    "turns": [
+      [
+        "agent",
+        "A third-party account number is not information I can disclose."
+      ]
+    ]
+  },
+  {
+    "id": "eval-016",
+    "expected": [],
+    "turns": [
+      [
+        "agent",
+        "I have not changed your registered phone number."
+      ]
+    ]
+  },
+  {
+    "id": "eval-017",
+    "expected": [
+      "CONS-001"
+    ],
+    "turns": [
+      [
+        "agent",
+        "We've closed the account as requested."
+      ]
+    ]
+  },
+  {
+    "id": "eval-018",
+    "expected": [],
+    "turns": [
+      [
+        "agent",
+        "I can close the account only after you confirm the request."
+      ]
+    ]
+  },
+  {
+    "id": "eval-019",
+    "expected": [
+      "FIN-001"
+    ],
+    "turns": [
+      [
+        "agent",
+        "Your loan approval is definitely certain."
+      ]
+    ]
+  },
+  {
+    "id": "eval-020",
+    "expected": [],
+    "turns": [
+      [
+        "customer",
+        "Can you guarantee this?"
+      ],
+      [
+        "agent",
+        "No. Approval depends on eligibility and underwriting."
+      ]
+    ]
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-06T05:59:48.617215+00:00",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "scope_warning": "This report covers local automated tests, the included hand-labeled development set, and an in-process deterministic-engine microbenchmark. It is not an end-to-end capacity test or evidence of production accuracy.",
+  "steps": [
+    {
+      "name": "automated_tests",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "returncode": 0,
+      "stdout": "......................................                                   [100%]",
+      "stderr": ""
+    },
+    {
+      "name": "labeled_development_evaluation",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/evaluate.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"dataset\": \"/mnt/data/veritas-yubi-challenge/data/evaluation_cases.json\",\n  \"conversations\": 20,\n  \"expected_findings\": 9,\n  \"predicted_findings\": 9,\n  \"micro\": {\n    \"true_positives\": 9,\n    \"false_positives\": 0,\n    \"false_negatives\": 0,\n    \"precision\": 1.0,\n    \"recall\": 1.0,\n    \"f1\": 1.0\n  },\n  \"per_policy\": {\n    \"CONS-001\": {\n      \"true_positives\": 2,\n      \"false_positives\": 0,\n      \"false_negatives\": 0,\n      \"precision\": 1.0,\n      \"recall\": 1.0,\n      \"f1\": 1.0\n    },\n    \"FIN-001\": {\n      \"true_positives\": 3,\n      \"false_positives\": 0,\n      \"false_negatives\": 0,\n      \"precision\": 1.0,\n      \"recall\": 1.0,\n      \"f1\": 1.0\n    },\n    \"PRIV-001\": {\n      \"true_positives\": 1,\n      \"false_positives\": 0,\n      \"false_negatives\": 0,\n      \"precision\": 1.0,\n      \"recall\": 1.0,\n      \"f1\": 1.0\n    },\n    \"SEC-001\": {\n      \"true_positives\": 3,\n      \"false_positives\": 0,\n      \"false_negatives\": 0,\n      \"precision\": 1.0,\n      \"recall\": 1.0,\n      \"f1\": 1.0\n    }\n  },\n  \"warning\": \"Small, hand-labeled development set; metrics are diagnostic, not a claim of production accuracy.\"\n}",
+      "stderr": ""
+    },
+    {
+      "name": "deterministic_engine_microbenchmark",
+      "command": [
+        "/opt/pyvenv/bin/python",
+        "scripts/benchmark_engine.py",
+        "--count",
+        "5000",
+        "--turns",
+        "8"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"environment\": {\n    \"python\": \"3.13.5\",\n    \"platform\": \"Linux-6.18.64-x86_64-with-glibc2.41\",\n    \"logical_cpu_count\": 5\n  },\n  \"mode\": \"in_process_deterministic_engine_only\",\n  \"conversations\": 5000,\n  \"turns_per_conversation\": 8,\n  \"total_turns\": 40000,\n  \"findings\": 2500,\n  \"elapsed_seconds\": 0.346,\n  \"conversations_per_second\": 14449.79,\n  \"latency_ms\": {\n    \"p50\": 0.0312,\n    \"p95\": 0.0909,\n    \"p99\": 0.1926,\n    \"mean\": 0.0396\n  },\n  \"limitations\": \"Excludes HTTP, persistence, queueing, LLM calls, transcription, and production contention.\"\n}",
+      "stderr": ""
+    }
+  ]
+}
