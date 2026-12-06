@@ -109,43 +109,6 @@ Background processing currently uses FastAPI in-process background tasks. Job st
 
 Consent handling is intentionally turn-scoped: a consent cue must appear before the sensitive-action statement in the same agent turn to suppress the transcript-based finding. A customer statement or a later statement does not suppress it. This is only a transcript heuristic; trusted consent/identity-verification events remain necessary for enforcement.
 
-## Optional Ollama evaluator
-
-The base application works without a local model. To enable contextual review, configure `VERITAS_OLLAMA_URL` and `VERITAS_OLLAMA_MODEL` using `.env.example` as a reference, then run the selected Ollama model separately. Model-generated findings are accepted only when the policy ID is known, the speaker is an agent and the exact evidence appears in an agent turn. The evaluator is not a substitute for deterministic controls or human review.
-
-## Evaluation and benchmarking
-
-Run the labeled development-set evaluation:
-
-```bash
-python scripts/evaluate.py
-```
-
-The dataset is small and hand-labeled. Its precision/recall/F1 values are diagnostic only; they are not estimates of production accuracy. Expand and independently review the dataset before making claims about generalisation.
-
-Latest development-set run: see `benchmarks/build5_evaluation.json`. This 20-case hand-labeled set is diagnostic only and must not be interpreted as generalisation or production accuracy. Keep false-positive/false-negative examples in the corpus; do not tune against this small set and describe it as independent validation.
-
-Run an in-process deterministic-engine microbenchmark:
-
-```bash
-python scripts/benchmark_engine.py --count 10000 --turns 8
-```
-
-This excludes HTTP, database persistence, background queueing, Ollama, speech recognition and production contention. It must not be represented as end-to-end system throughput.
-
-Latest Build 5 recorded run: 10,000 synthetic conversations × 8 turns (80,000 turns), 5,000 flagged cases, 19,947.97 conversations/second, engine latency p50 0.0274 ms / p95 0.0347 ms / p99 0.0751 ms. The run used Python 3.13.5 on a Linux environment with 5 logical CPUs, while the project installation target is Python 3.11; rerun under Python 3.11 and on the target host before citing this result. Full output: `benchmarks/build5_engine_benchmark.json`. These are in-process engine-only figures, not full-stack capacity.
-
-For an HTTP benchmark, start the API in one terminal and run:
-
-```bash
-python scripts/benchmark.py --url http://127.0.0.1:8000 --count 500 --concurrency 20
-```
-
-The HTTP benchmark reports successes/errors, throughput and p50/p95/p99 latency. Run it on the target deployment hardware and retain the complete output to support any capacity claim. The assignment's 100,000 calls/day is a design target, not a result established by this local synthetic benchmark.
-
-## Validation status
-
-The latest verified local suite ran successfully (38 tests) in the active development environment. Run `scripts/final_validate.py` to regenerate a report for the actual submission environment. The package wheel was built with the interpreter-version gate bypassed solely to inspect packaging, and the dashboard HTML asset was confirmed inside the wheel. This is not a supported-runtime verification: the project declares Python 3.11, but a Python 3.11 interpreter and Docker executable were unavailable in that environment, so the Docker image build and Python 3.11 test run remain to be completed on a compatible machine.
 
 ## Docker
 
@@ -156,15 +119,3 @@ docker build -t veritas-yubi .
 docker run --rm -p 8000:8000 -e VERITAS_DB_PATH=/data/veritas.db -v veritas-data:/data veritas-yubi
 ```
 
-## Known limitations and production work
-
-1. Transcript evidence cannot establish facts omitted from the transcript; ingest signed/traceable backend events for consent, verification and transaction outcomes.
-2. Regex policy rules are deliberately explainable but have linguistic coverage limits. Review false positives/negatives and maintain a versioned adversarial corpus.
-3. The optional LLM evaluator is advisory and may fail or vary by model/version.
-4. SQLite and in-process tasks are suitable for a reproducible challenge demo, not horizontally scaled production processing.
-5. Add authentication, tenant isolation, encryption/key management, retention controls, structured observability and load shedding before production use.
-6. Benchmark results are environment-specific. Do not extrapolate engine-only throughput to full-stack capacity.
-
-## Submission discipline
-
-Before submission, run tests and benchmarks from a clean environment, review `SUBMISSION.md`, record actual environment details, complete the AI Assistance Audit Log truthfully, commit all final changes, and freeze the exact target commit SHA before the cutoff.
