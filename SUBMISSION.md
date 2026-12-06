@@ -3,8 +3,7 @@
 **Candidate Name:** [Full Name]  
 **Institution & Roll Identifier:** [College Name | Roll Number]  
 **GitHub Repository Link:** https://github.com/Balaji2429/veritas-yubi-challenge  
-**Target Commit Hash:** 90034c1c175b223350a28686d447658bbd93106d
-
+**Target Commit Hash:** 70befe343dd5b0f5a245a9a5e336f49046708772
 ## 1. Problem Definition
 
 Autonomous voice agents can produce unsafe or policy-inconsistent statements at high call volumes. VERITAS provides a repeatable audit layer over structured conversation transcripts. It identifies configured risk patterns, retains evidence for review and exposes aggregate operational metrics. The stated 100,000-calls/day requirement is treated as a design target, not as a capacity result established by this prototype.
